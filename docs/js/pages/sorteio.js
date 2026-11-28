@@ -12,7 +12,8 @@ function initSorteio() {
       const signupEl = document.getElementById("raffleSignup");
       const { render } = initRaffleSignup(signupEl, { myRaffle: myRaffleRepository, myRaffleCheckin: myRaffleCheckinRepository, requireTicket: raffleConfigRepository.getAll().requireTicket, sync: createRegistrationSync({ syncUrl: syncConfig.url, waitMs: syncConfig.waitMs, pollMs: syncConfig.pollMs }) });
       render(signupEl);
-      initRaffleDraw(document.getElementById("raffleMod"), { devSeed: reveal ? buildRaffleDevSeed(teamRepository.getAll()) : [], startInTelao: Boolean(getParam("telao")) });
+      // a lista de teste (nomes do Time) é SÓ do modo DEV: em PROD, sem cadastro, a roleta fica vazia. `reveal` não serve aqui (o line-up já está liberado em PROD).
+      initRaffleDraw(document.getElementById("raffleMod"), { devSeed: devLineupRequested() ? buildRaffleDevSeed(teamRepository.getAll()) : [], startInTelao: Boolean(getParam("telao")) });
     },
     t("raffle.soon", "O sorteio será liberado em breve."));
 }

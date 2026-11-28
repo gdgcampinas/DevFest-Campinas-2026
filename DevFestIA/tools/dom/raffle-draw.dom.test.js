@@ -824,3 +824,8 @@ test("erro ao ler a rodada (regras não publicadas): avisa mas a roleta não tra
   assert.match(textOf(world.rootEl), /Não foi possível carregar os sorteios/);
   assert.equal(world.rootEl.querySelector("[data-raffle-spin]").disabled, false);
 });
+
+test("a página do sorteio só passa a lista de teste no modo DEV: em PROD (line-up já liberado) a roleta sem cadastro fica vazia", () => {
+  const page = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "..", "..", "docs", "js", "pages", "sorteio.js"), "utf8");
+  assert.match(page, /devSeed: devLineupRequested\(\) \? buildRaffleDevSeed\(teamRepository\.getAll\(\)\) : \[\]/);
+});
