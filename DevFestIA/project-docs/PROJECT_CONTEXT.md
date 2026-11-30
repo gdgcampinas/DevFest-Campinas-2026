@@ -310,11 +310,15 @@ Duas ferramentas, uma pra cada lado, sem tocar no que é dado real:
 - **Relatório** (`DevFestIA/tools/event-report`, workflow `event-report.yml`, sob
   demanda e a cada 30 min no dia 28/11): lê a grade do próprio site
   (`site-schedule.js` carrega os arquivos do navegador num contexto isolado, sem copiar
-  a grade nem `talkKey`) e mostra, por palestra, título, trilha, horário,
-  palestrantes, check-ins, nota média, distribuição de estrelas e comentários; por
-  palestrante (nota média); e o evento (nota geral, aspectos, indicação 0-10 em
-  pontos, comentários). É privado (comentários e nomes, quando dados). Nota média
-  pública NUNCA entra no site (decisão definitiva do Renato, 2026-10-06): só interna, neste relatório.
+  a grade nem `talkKey`). **O repositório é público** (desde 2026-11-30, `deliver-report.js`):
+  log e resumo da execução saem só com totais (inscritos, presença, check-ins, nota média
+  geral, aspectos, indicação 0-10 e QUANTIDADE de comentários). O relatório completo (por
+  palestra e por palestrante, comentários e nomes) só é gerado no computador de quem
+  organiza, com `REPORT_PRIVATE_FILE=<arquivo novo fora do repositório>` e as mesmas três
+  variáveis do job; é recusado no Actions, dentro do repositório ou sobre arquivo que já
+  existe, e o arquivo nasce legível só pelo dono. Nunca publicar o completo como artefato
+  do Actions (em repositório público ele também é baixável). Nota média pública NUNCA entra
+  no site (decisão definitiva do Renato, 2026-10-06).
 
 ## Avaliação do evento (fase 5.3; formulário atual na seção "Feedback v2")
 
@@ -891,17 +895,18 @@ segredo, então a ponte é um job agendado, sem servidor nosso e sem custo:
   `EVENT.tickets.salesOpen` e a partir de `EVENT.tickets.counterMin` (30). Qualquer
   falha deixa escondido. `runAfterModules()` (app.js) é o jeito único de esperar os
   módulos do Firebase; `talk-feedback.js` usa o mesmo.
-- **Painel privado**: o resumo de cada execução do job (Actions) mostra inscritos,
+- **Painel** (resumo de cada execução do job no Actions; o repositório é público, então só totais): inscritos,
   check-ins no Sympla, por tipo de ingresso e respostas do formulário (camiseta),
   sem ir pro Firestore. Formato do `custom_form` ainda não observado (2026 sem vendas
   no dia da implementação): confirmar na primeira execução real.
-- **Relatório pós-evento** (`event-report.yml`, sob demanda): inscritos, presença na
-  porta, check-in por palestra e notas médias, pro media kit e patrocinadores.
+- **Relatório pós-evento** (`event-report.yml`, sob demanda): só totais (inscritos,
+  presença na porta, check-ins e notas do evento), pro media kit e patrocinadores; o
+  relatório completo roda no computador (`REPORT_PRIVATE_FILE`, `deliver-report.js`).
 - **Configuração única** (secrets do repositório): `SYMPLA_TOKEN` e
   `FIREBASE_SERVICE_ACCOUNT` (conta de serviço com a função "Cloud Datastore User").
   O hash do evento (`SYMPLA_EVENT_ID_HASH`) não é segredo e fica nos workflows.
   Sem os secrets o job só avisa e termina com sucesso.
-- Testes: `node --test DevFestIA/tools/sympla-sync/sync.test.js DevFestIA/tools/event-report/build-report.test.js` (rodam no CI).
+- Testes: `node --test DevFestIA/tools/sympla-sync/sync.test.js DevFestIA/tools/event-report/build-report.test.js DevFestIA/tools/event-report/deliver-report.test.js` (rodam no CI).
 
 ## Firebase (Firestore) — check-in e feedback
 

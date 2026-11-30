@@ -1,10 +1,12 @@
 name: 📊 Relatório do evento
 
-# Relatório pro media kit e patrocinadores: inscritos, presença na porta,
-# check-in e notas por palestra, palestrantes, avaliação do evento e comentários.
+# Números pro media kit e patrocinadores: inscritos, presença na porta, check-ins
+# em palestras e avaliação do evento. O repositório é público, então log e resumo
+# da execução saem só com totais: comentários, nomes e notas por palestra ou
+# palestrante NUNCA aparecem aqui (relatório completo só rodando no computador,
+# ver DevFestIA/tools/event-report/event-report.js).
 # Sob demanda (Actions > Run workflow) e a cada 30 min no dia do evento
-# (28/11, cron em UTC: 11h às 22h = 08h às 19h de Brasília). O resultado
-# aparece no resumo privado da execução. Sem os secrets, falha avisando.
+# (28/11, cron em UTC: 11h às 22h = 08h às 19h de Brasília). Sem os secrets, falha avisando.
 on:
   workflow_dispatch:
   schedule:

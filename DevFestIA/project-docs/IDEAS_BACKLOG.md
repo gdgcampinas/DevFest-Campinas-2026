@@ -248,7 +248,7 @@ essencial (a proteção real já é a regra do Firestore).
 
 ## Descartadas (decisão do Renato, 2026-10-06: não fazer, não propor de novo)
 
-- **Nota média por palestra visível ao público: NUNCA.** A nota média existe só no relatório interno (📊 Relatório do evento), que só a organização vê. Não aparece em card, modal nem em nenhuma parte pública do site.
+- **Nota média por palestra visível ao público: NUNCA.** A nota média por palestra existe só no relatório completo (gerado no computador da organização, ver `DevFestIA/tools/event-report`), que só a organização vê. Não aparece em card, modal nem em nenhuma parte pública do site.
 - **Credencial digital com QR:** a galera prefere o crachá físico.
 - **Mentorias com agendamento.**
 - **Mural da hashtag** (`#DevFestCampinas2026`).

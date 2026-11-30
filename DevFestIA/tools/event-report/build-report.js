@@ -4,7 +4,8 @@
  * Firestore (check-in e avaliação por palestra, avaliação do evento).
  * Recebe a grade (`talks`: chave -> título, trilha, horário, palestrantes) e
  * as perguntas do evento (`form`) por parâmetro, então não sabe de onde vêm.
- * Relatório PRIVADO: inclui os comentários (e o nome, quando a pessoa deu um).
+ * Duas saídas: `formatPublicSummary` (só totais do evento, pode ir para log público) e `formatEventReport`
+ * (PRIVADO: por palestrante e por palestra, com os comentários e o nome de quem deu um).
  */
 const average = values => (values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null);
 const groupBy = (items, keyFn) => items.reduce((acc, item) => ({ ...acc, [keyFn(item)]: [...(acc[keyFn(item)] ?? []), item] }), {});
@@ -79,14 +80,8 @@ function buildEventReport({ stats, checkins, talkFeedback, eventFeedback, talks,
 const stars = row => row.distribution.map(item => `${item.stars}★ ${item.count}`).join(" · ");
 const quote = comment => `  - (${comment.kind}) ${comment.text}${comment.name ? ` — ${comment.name}` : ""}`;
 
-function formatEventReport(report, { edition }) {
-  const talkBlocks = report.talks.map(talk => [
-    `### ${talk.time ? `${talk.time} · ` : ""}${talk.title}`,
-    `${[talk.track, talk.speakers.join(", ")].filter(Boolean).join(" · ")}`,
-    `Check-ins: ${talk.checkins} · Avaliações: ${talk.ratings} · Nota média: **${round(talk.average)}**${talk.ratings ? ` (${stars(talk)})` : ""}`,
-    ...talk.comments.map(quote),
-    "",
-  ].filter(line => line !== "").join("\n"));
+/** Totais do evento, a parte comum às duas saídas: só número e rótulo fixo do formulário, nada escrito pelo público. */
+function summaryLines(report, { edition }) {
   return [
     `## Relatório DevFest ${edition}`,
     "",
@@ -103,6 +98,27 @@ function formatEventReport(report, { edition }) {
     "|---|---|---|",
     ...report.event.aspects.map(aspect => `| ${aspect.label} | ${aspect.ratings} | ${round(aspect.average)} |`),
     "",
+  ];
+}
+
+function formatPublicSummary(report, options) {
+  const talkComments = report.talks.reduce((sum, talk) => sum + talk.comments.length, 0);
+  return [
+    ...summaryLines(report, options),
+    `Comentários recebidos: ${talkComments} em palestras e ${report.event.comments.length} sobre o evento. O texto, as notas por palestrante e por palestra ficam só no relatório privado.`,
+  ].join("\n");
+}
+
+function formatEventReport(report, options) {
+  const talkBlocks = report.talks.map(talk => [
+    `### ${talk.time ? `${talk.time} · ` : ""}${talk.title}`,
+    `${[talk.track, talk.speakers.join(", ")].filter(Boolean).join(" · ")}`,
+    `Check-ins: ${talk.checkins} · Avaliações: ${talk.ratings} · Nota média: **${round(talk.average)}**${talk.ratings ? ` (${stars(talk)})` : ""}`,
+    ...talk.comments.map(quote),
+    "",
+  ].filter(line => line !== "").join("\n"));
+  return [
+    ...summaryLines(report, options),
     ...(report.event.comments.length ? ["**Comentários do evento**", ...report.event.comments.map(quote), ""] : []),
     "## Por palestrante",
     "| Palestrante | Avaliações | Nota média |",
@@ -115,4 +131,4 @@ function formatEventReport(report, { edition }) {
   ].join("\n");
 }
 
-module.exports = { buildEventReport, formatEventReport, netPromoterScore };
+module.exports = { buildEventReport, formatEventReport, formatPublicSummary, netPromoterScore };
