@@ -308,7 +308,7 @@ Duas ferramentas, uma pra cada lado, sem tocar no que é dado real:
   espelham `event-feedback-form.js`) e 0-10. Não dá pra exigir "depois do fim da
   palestra" nas regras (o horário não está no banco), isso segue só na tela.
 - **Relatório** (`DevFestIA/tools/event-report`, workflow `event-report.yml`, sob
-  demanda e a cada 30 min no dia 28/11): lê a grade do próprio site
+  demanda; o agendamento de 28/11 saiu em 2026-12-02): lê a grade do próprio site
   (`site-schedule.js` carrega os arquivos do navegador num contexto isolado, sem copiar
   a grade nem `talkKey`). **O repositório é público** (desde 2026-11-30, `deliver-report.js`):
   log e resumo da execução saem só com totais (inscritos, presença, check-ins, nota média

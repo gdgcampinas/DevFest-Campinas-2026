@@ -3,9 +3,9 @@ name = "devfest-album-proxy"
 main = "worker.mjs"
 compatibility_date = "2026-01-01"
 
-# O sync do Sympla (🎫 Sincronizar Sympla) é disparado pelo Worker: de 1 em 1 hora (rede de segurança) e na hora, a pedido do site (POST /sync, quando o cartão não acha o e-mail). Na semana do evento dá pra subir pra */15. O token fica no segredo SYNC_GITHUB_TOKEN (nunca aqui).
+# O sync do Sympla (🎫 Sincronizar Sympla) foi ENCERRADO em 2026-12-02, depois do evento: sem cron aqui e o workflow desligado no GitHub (POST /sync do site responde erro, sem efeito). Para religar: `gh workflow enable sync-sympla.yml` e, aqui, `crons = ["0 * * * *"]` (de 1 em 1 hora; na semana do evento dá pra subir pra */15). O token fica no segredo SYNC_GITHUB_TOKEN (nunca aqui).
 [triggers]
-crons = ["0 * * * *"]
+crons = []
 
 [vars]
 SYNC_REPO = "gdgcampinas/DevFest-Campinas-2026"

@@ -42,6 +42,8 @@
 - **SORTEIO SEM LISTA DE TESTE EM PROD (2026-11-28):** a lista com os nomes do time (modo teste) só entra em DEV (`devLineupRequested()`); antes, em PROD sem inscritos, ela aparecia.
 - **RELATÓRIO DO EVENTO SEM DADO PESSOAL EM LOG PÚBLICO (2026-11-30, autorizado):** o job escrevia comentários e nomes no log e no resumo, visíveis num repositório público. As 2 execuções foram apagadas (cópia privada guardada pelo Renato, fora do repositório). Agora o job publica só totais; o relatório completo só no computador, com `REPORT_PRIVATE_FILE` (`deliver-report.js` + teste no CI).
 
+- **JOBS ENCERRADOS (2026-12-02, autorizado, pós-evento):** `sync-sympla.yml` DESLIGADO no GitHub (`gh workflow disable`; religar com `gh workflow enable sync-sympla.yml`), agendamento do `event-report.yml` removido (só sob demanda) e `crons = []` no `wrangler.toml` do Worker. **Falta o Renato:** o Worker já publicado ainda tem o cron antigo (cada disparo recebe recusa do GitHub, sem efeito): tirar em Cloudflare > Workers > `devfest-album-proxy` > Triggers, ou `wrangler deploy` neste arquivo; o segredo `SYNC_GITHUB_TOKEN` pode ser revogado. O Worker continua no ar para os álbuns e vídeos. Os dados do Sympla no Firestore ficam congelados na última rodada (02/12 17:00 UTC, sucesso).
+
 **DEPENDE DO RENATO (importante):**
 1. **PUBLICAR AS REGRAS DO FIRESTORE** (`DevFestIA/firebase/firestore.rules`, coleção nova `mural-approved`). As regras não sobem pelo CI. Sem isso o moderador não consegue aprovar e o telão não lê a lista: o álbum ao vivo fica sem foto nenhuma. A mesma publicação leva a coleção `moderator-seen` (quem já entrou no admin).
 2. Alguém aprovando no dia: sem aprovação nenhuma foto nova do álbum ao vivo chega ao telão (as cenas dos outros álbuns seguem).

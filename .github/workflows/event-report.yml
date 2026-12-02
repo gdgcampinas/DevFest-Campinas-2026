@@ -5,12 +5,10 @@ name: 📊 Relatório do evento
 # da execução saem só com totais: comentários, nomes e notas por palestra ou
 # palestrante NUNCA aparecem aqui (relatório completo só rodando no computador,
 # ver DevFestIA/tools/event-report/event-report.js).
-# Sob demanda (Actions > Run workflow) e a cada 30 min no dia do evento
-# (28/11, cron em UTC: 11h às 22h = 08h às 19h de Brasília). Sem os secrets, falha avisando.
+# Só sob demanda (Actions > Run workflow). O agendamento do dia do evento (28/11)
+# saiu em 2026-12-02, depois do evento. Sem os secrets, falha avisando.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/30 11-22 28 11 *"
 
 permissions:
   contents: read
